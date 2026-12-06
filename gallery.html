@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography | Rohit Mane Fiilm</title>
+
+<style>
+body {
+    margin: 0;
+    background: #18191B;
+    color: #E6E3DC;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #303136;
+    letter-spacing: 3px;
+    font-size: 18px;
+}
+
+.back {
+    display: inline-block;
+    margin: 25px;
+    color: #A5A0A0;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #A5A0A0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.gallery {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    opacity: 0.8;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.96);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.lightbox img {
+    max-width: 92vw;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>ROHIT MANE FIILM</header>
+
+<a class="back" href="index.html">
+    ← BACK TO PORTFOLIO
+</a>
+
+<h1>PHOTOGRAPHY</h1>
+<p class="subtitle">A COLLECTION OF OUR WORK</p>
+
+<div class="gallery">
+
+    <img src="gallery/01.jpg" alt="Photography 01"
+         loading="lazy" onclick="openPhoto(this.src)">
+
+    <img src="gallery/02.jpg" alt="Photography 02"
+         loading="lazy" onclick="openPhoto(this.src)">
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+    <button class="close" aria-label="Close">×</button>
+    <img id="fullPhoto" alt="Full photo">
+</div>
+
+<script>
+function openPhoto(src) {
+    document.getElementById('fullPhoto').src = src;
+    document.getElementById('lightbox').style.display = 'flex';
+}
+
+function closePhoto() {
+    document.getElementById('lightbox').style.display = 'none';
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closePhoto();
+});
+</script>
+
+</body>
+</html>
